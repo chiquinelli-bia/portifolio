@@ -1,17 +1,19 @@
-import styles from "./tags.module.css";
+import styles from "./tag.module.css";
 
 export const Tag = ({
-  className = "primary",
+  variant = "primary",
+  className = "",
   type = "button",
   children,
   ...props
 }) => {
+  const variantClass = styles[variant] || "";
+  const combinedClasses = [styles.tag, variantClass, className]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <button
-      className={`${styles.tag} ${styles[className]}`}
-      type={type}
-      {...props}
-    >
+    <button className={combinedClasses} type={type} {...props}>
       {children}
     </button>
   );

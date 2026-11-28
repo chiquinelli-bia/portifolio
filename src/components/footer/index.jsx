@@ -30,7 +30,7 @@ export const Footer = () => {
       <nav aria-label="Ações do rodapé" className={styles.containerActions}>
         <Button onClick={() => setModalFeedbackOpen(true)}>Avaliar</Button>
         <Tag
-          className="secondary"
+          variant="secondary"
           aria-label="Reportar um erro no site"
           onClick={() => setModalReportOpen(true)}
         >

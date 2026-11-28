@@ -98,7 +98,7 @@ export const FormularioFeedback = () => {
         <Button type="submit" className="secondary" disabled={loading}>
           {loading ? "Enviando..." : "Enviar Avaliação"}
         </Button>
-        <Tag onClick={handleReset} className="secondary">
+        <Tag onClick={handleReset} variant="secondary">
           Cancelar
         </Tag>
       </Box>

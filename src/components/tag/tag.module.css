@@ -1,0 +1,95 @@
+.tag {
+  /* 1. Tokens padrão na classe base (evita variáveis undefined em .secondary/.pill) */
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_bg-selected: var(--color-brand-blue-400);
+  --_border: var(--color-brand-blue-300);
+  --_border-hover: var(--color-brand-blue-400);
+  --_border-active: var(--color-brand-blue-500);
+  --_text: var(--color-nav-text);
+  --_text-selected: var(--color-brand-yellow-200);
+  --_focus: var(--color-brand-blue-200);
+  --_scale-active: 0.98;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3.8rem;
+  padding: 0.4rem 1.6rem;
+  border: 0.2rem solid var(--_border);
+  border-radius: 2.4rem;
+  background-color: var(--_bg);
+  color: var(--_text);
+  font-size: var(--font-size-button-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.tag img,
+.tag svg {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.tag:hover:not(:disabled) {
+  background-color: var(--_bg-hover);
+  border-color: var(--_border-hover);
+}
+
+.tag:active:not(:disabled) {
+  border-color: var(--_border-active);
+  transform: scale(var(--_scale-active));
+}
+
+.tag:focus-visible {
+  outline: 0.3rem solid var(--_focus);
+  outline-offset: 0.2rem;
+}
+
+.tag:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(20%);
+}
+
+.tag.active,
+.tag[aria-pressed="true"] {
+  background-color: var(--_bg-selected);
+  border-color: var(--_bg-selected);
+  color: var(--_text-selected);
+}
+
+/* --- Variantes --- */
+
+.primary {
+  /* Já usa os valores padrão de .tag */
+}
+
+.secondary {
+  --_border: var(--color-brand-yellow-200);
+  --_border-hover: var(--color-brand-yellow-400);
+  --_border-active: var(--color-brand-yellow-500);
+  --_text: var(--color-brand-beige-100);
+  --_focus: var(--color-brand-yellow-100);
+}
+
+.pill {
+  --_bg-hover: color-mix(in srgb, var(--color-brand-blue-500) 20%, transparent);
+  --_border: var(--color-brand-blue-400);
+  --_border-hover: var(--color-brand-blue-400);
+  --_focus: var(--color-brand-yellow-700);
+  --_scale-active: 1;
+
+  border-width: 0.15rem;
+  font-size: var(--font-size-button-sm);
+  font-weight: 600;
+}
