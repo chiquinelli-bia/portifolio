@@ -1,0 +1,19 @@
+.filterContainer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-bottom: 2.8rem;
+}
+
+.filterLabel {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--color-brand-blue-700);
+}
+
+.pillsList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
