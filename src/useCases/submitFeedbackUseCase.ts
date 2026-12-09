@@ -1,6 +1,6 @@
-import { IFeedback } from "../domain/entities/IFeedback";
-import { FirestoreFeedbackRepository } from "../infra/config/firebaseFeedbackRepository";
-import { DiscordWebhookService } from "../infra/services/discordWebhookServices";
+import { IFeedback } from "../entities/IFeedback";
+import { FirestoreFeedbackRepository } from "../../infra/config/firebaseFeedbackRepository";
+import { DiscordWebhookService } from "../../infra/services/discordWebhookServices";
 
 export class SubmitFeedbackUseCase {
   constructor(private feedbackRepository: FirestoreFeedbackRepository) {}

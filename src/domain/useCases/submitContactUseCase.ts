@@ -1,7 +1,7 @@
-import { IContact } from "../domain/entities/IContact";
-import { FirestoreContactRepository } from "../infra/config/firestoreContactRepository";
-import { DiscordWebhookService } from "../infra/services/discordWebhookServices";
-import { EmailService } from "../infra/services/emailService";
+import { IContact } from "../entities/IContact";
+import { FirestoreContactRepository } from "../../infra/application/firestoreContactRepository";
+import { DiscordWebhookService } from "../../infra/services/discordWebhookServices";
+import { EmailService } from "../../infra/services/emailService";
 
 export class SubmitContactUseCase {
   constructor(private contactRepository: FirestoreContactRepository) {}

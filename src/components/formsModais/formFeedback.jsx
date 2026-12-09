@@ -7,8 +7,8 @@ import { Tag } from "../tag";
 import { TextFieldEstilized } from "../textFieldEstilized";
 import { Checkbox } from "../checkBox";
 import { RatingMedals } from "../ratingMedals";
-import { FirestoreFeedbackRepository } from "../../infra/config/firebaseFeedbackRepository";
-import { SubmitFeedbackUseCase } from "../../application/submitFeedbackUseCase";
+import { FirestoreFeedbackRepository } from "@/infra/application/firebaseFeedbackRepository";
+import { SubmitFeedbackUseCase } from "@/domain/useCases/submitFeedbackUseCase";
 
 const feedbackRepository = new FirestoreFeedbackRepository();
 const submitFeedbackUseCase = new SubmitFeedbackUseCase(feedbackRepository);

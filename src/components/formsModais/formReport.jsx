@@ -4,9 +4,9 @@ import { Button } from "../button";
 import { TextFieldEstilized } from "../textFieldEstilized";
 import { Tag } from "../tag";
 import { Checkbox } from "../checkBox";
-import { useFormModal } from "../../hooks/useFormModal";
-import { SubmitBugReportUseCase } from "../../application/submitBugReportUseCase";
-import { FirestoreBugReporRepository } from "../../infra/config/firestoreBugReportRepository";
+import { useFormModal } from "@/hooks/useFormModal";
+import { SubmitBugReportUseCase } from "@/domain/useCases/submitBugReportUseCase";
+import { FirestoreBugReporRepository } from "@/infra/application/firestoreBugReportRepository";
 
 const reportRepository = new FirestoreBugReporRepository();
 const submitReportUseCase = new SubmitBugReportUseCase(reportRepository);

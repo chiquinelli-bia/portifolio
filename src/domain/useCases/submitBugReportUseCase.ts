@@ -1,6 +1,6 @@
-import { IBugReport } from "../domain/entities/IBugReport";
-import { FirestoreBugReporRepository } from "../infra/config/firestoreBugReportRepository";
-import { DiscordWebhookService } from "../infra/services/discordWebhookServices";
+import { IBugReport } from "../entities/IBugReport";
+import { FirestoreBugReporRepository } from "../../infra/application/firestoreBugReportRepository";
+import { DiscordWebhookService } from "../../infra/services/discordWebhookServices";
 
 export class SubmitBugReportUseCase {
   constructor(private bugReportRepository: FirestoreBugReporRepository) {}
