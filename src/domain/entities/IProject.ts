@@ -1,10 +1,19 @@
+export const PROJECT_CATEGORIES = [
+  "personal-project",
+  "case-study",
+  "academic",
+  "freelance",
+  "uncategorized",
+] as const;
+
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 interface ProjectMedia {
   coverUrl: string;
   imageAlt: string;
 }
 
 interface ProjectLinks {
-  liveUrl?: string;
+  liveUrl?: string | "https://placehold.co/300x160?text=Sem+Preview";
   repoUrl: string;
 }
 
@@ -13,7 +22,7 @@ export interface IProject {
   title: string;
   subtitle: string;
   description: string;
-  category: "personal-project" | "case-study";
+  category: ProjectCategory;
   completed: boolean;
   order: number;
   tags: string[];

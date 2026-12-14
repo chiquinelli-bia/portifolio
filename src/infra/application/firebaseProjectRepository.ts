@@ -1,10 +1,25 @@
 import { collection, getDocs, orderBy, query } from "firebase/firestore";
 import { db } from "./firebaseConfig";
-import { IProject } from "../../domain/entities/IProject";
+import {
+  IProject,
+  PROJECT_CATEGORIES,
+  ProjectCategory,
+} from "../../domain/entities/IProject";
 import { IProjectRepository } from "../../domain/repositories/IProjectRepository";
 
 export class FirestoreProjectRepository implements IProjectRepository {
   private readonly defaultCollection = "projects";
+
+  private parseCategory(rawCategory: unknown): ProjectCategory {
+    if (
+      typeof rawCategory === "string" &&
+      PROJECT_CATEGORIES.includes(rawCategory as ProjectCategory)
+    ) {
+      return rawCategory as ProjectCategory;
+    }
+
+    return "uncategorized";
+  }
 
   async getProjects(collectionName?: string): Promise<IProject[]> {
     const targetCollection = collectionName || this.defaultCollection;
@@ -21,22 +36,22 @@ export class FirestoreProjectRepository implements IProjectRepository {
 
       return {
         id: docSnap.id ?? "",
-        title: data.title ?? "Projeto sem título.",
-        subtitle: data.subtitle ?? "Projeto sem subtítulo.",
-        description: data.description ?? "Projeto sem descrição.",
-        category: data.category ?? "personal-project",
+        title: data.title?.trim() || "Projeto sem título.",
+        subtitle: data.subtitle?.trim() || "Projeto sem subtítulo.",
+        description: data.description?.trim() || "Projeto sem descrição.",
+        category: this.parseCategory(data.category),
         completed: Boolean(data.completed),
         order: Number(data.order ?? 0),
         tags: Array.isArray(data.tags) ? data.tags : [],
         media: {
           coverUrl:
-            data.media?.coverUrl ||
+            data.media?.coverUrl?.trim() ||
             "https://placehold.co/300x160?text=Sem+Preview",
-          imageAlt: data.media?.imageAlt ?? "Preview do projeto",
+          imageAlt: data.media?.imageAlt?.trim() || "Preview do projeto",
         },
         links: {
-          liveUrl: data.links?.liveUrl ?? "",
-          repoUrl: data.links?.repoUrl ?? "",
+          liveUrl: data.links?.liveUrl?.trim() ?? "",
+          repoUrl: data.links?.repoUrl?.trim() ?? "",
         },
       } satisfies IProject;
     });
