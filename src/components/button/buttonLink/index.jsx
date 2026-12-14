@@ -5,7 +5,7 @@ export const ButtonLink = ({
   className = "primary",
   path = "",
   children,
-  onClick,
+  onClick = undefined,
   ...props
 }) => {
   const location = useLocation();
