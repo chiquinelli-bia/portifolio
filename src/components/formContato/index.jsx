@@ -4,7 +4,7 @@ import { Button } from "../button";
 import { TextFieldEstilized } from "../textFieldEstilized";
 import { BsSend } from "react-icons/bs";
 import { useFormModal } from "@/hooks/useFormModal";
-import { FirestoreContactRepository } from "@./infra/application/firestoreContactRepository";
+import { FirestoreContactRepository } from "@/infra/application/firestoreContactRepository";
 import { SubmitContactUseCase } from "@/domain/useCases/submitContactUseCase";
 
 const contactRepository = new FirestoreContactRepository();
