@@ -1,0 +1,276 @@
+.card {
+  --bg-dark: #031527;
+  --text-light: #f1f5f9;
+  --heading: var(--color-brand-beige-100);
+  --heading-hover: linear-gradient(
+    92.42deg,
+    var(--color-brand-yellow-500) 3.66%,
+    var(--color-brand-yellow-100) 50.81%,
+    var(--color-brand-yellow-500) 97.97%
+  );
+  --subtitle: var(--grays-scale-1000);
+  --cover-gradient: linear-gradient(180deg, #4f79ac 0%, #095294 100%);
+  --transition-open: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-close: 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+  --skew-angle: 18deg;
+
+  position: relative;
+  width: 340px;
+  height: 400px;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+
+  perspective: 700px;
+}
+
+/* =========================================
+1. PASTA ESCURA (CAMADA DE TRÁS)
+   ========================================= */
+.folder {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: max-content 1fr;
+  width: 100%;
+  height: 100%;
+}
+
+.backFolderLayer {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: subgrid;
+  pointer-events: none;
+
+  transform: perspective(700px) rotateX(-6deg);
+  transform-origin: top center;
+  transition: transform var(--transition-open);
+}
+
+.folderTabShape {
+  position: relative;
+  grid-area: 1 / 1;
+  background-color: var(--bg-dark);
+  border-radius: 14px 14px 0 0;
+}
+
+.folderTabShape::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: -14px;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent 14px,
+    var(--bg-dark) 14.5px
+  );
+}
+
+.folderBodyShape {
+  grid-area: 2 / 1 / -1 / -1;
+  background-color: var(--bg-dark);
+  border-radius: 0 16px 16px 16px;
+}
+
+/* Botão da aba (reset nativo + acessibilidade) */
+.folderTab {
+  grid-area: 1 / 1;
+  z-index: 1;
+  min-width: 115px;
+  padding: 10px 22px 8px;
+  box-sizing: border-box;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 14px 14px 0 0;
+}
+
+.folderTab:focus-visible {
+  outline: 2px solid var(--color-brand-yellow-500, #f5d87e);
+  outline-offset: -3px;
+}
+
+.title {
+  margin: 0;
+  color: var(--heading);
+  transition: color var(--transition-open);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.folderBody {
+  grid-area: 2 / 1 / -1 / -1;
+  z-index: 1;
+  padding: 21px 12px 120px;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--font-size-body-md);
+  color: var(--text-light);
+}
+
+/* =========================================
+2. CAPA AZUL (CAMADA DA FRENTE)
+   ========================================= */
+.cover {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 10;
+  height: 330px;
+  transition: height var(--transition-open);
+}
+
+.frontCoverLayer {
+  position: absolute;
+  inset: 0;
+  background: var(--cover-gradient);
+  border-radius: 18px;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+
+  transform: perspective(700px) rotateX(-6deg);
+  transform-origin: top center;
+  transition:
+    transform var(--transition-open),
+    box-shadow var(--transition-open);
+}
+
+.coverContent {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 16px;
+  box-sizing: border-box;
+  transition: padding var(--transition-open);
+}
+
+.previewWrapper {
+  width: 87%;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+  transition:
+    height var(--transition-open),
+    width var(--transition-open),
+    transform var(--transition-open);
+}
+
+.previewImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform var(--transition-open);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  transition:
+    opacity 0.35s ease 0.18s,
+    transform var(--transition-open) 0.18s;
+}
+
+.subtitle {
+  margin: 0;
+  text-align: center;
+  color: var(--subtitle);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* =========================================
+3. ESTADO ABERTO (HOVER NA ABA OU CLIQUE)
+   ========================================= */
+.card:is(:has(.folderTab:hover), .isOpen) {
+  & .backFolderLayer {
+    transform: rotateX(0deg);
+    transition: transform var(--transition-close);
+  }
+
+  & .title {
+    background: var(--heading-hover);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    transition: opacity var(--transition-close) 0.08s;
+
+    & svg {
+      & svg {
+        color: var(--color-brand-yellow-400);
+        transition: color var(--transition-close) 0.08s;
+      }
+    }
+  }
+
+  & .cover {
+    height: 120px;
+    transition: height var(--transition-close) 0.06s;
+  }
+
+  & .frontCoverLayer {
+    transform: rotateX(0deg) skewX(var(--skew-angle));
+    transform-origin: bottom left;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25);
+    transition:
+      transform var(--transition-close) 0.06s,
+      box-shadow var(--transition-close) 0.06s;
+  }
+
+  & .coverContent {
+    padding: 14px 18px;
+    transition: padding var(--transition-close) 0.06s;
+  }
+
+  & .previewWrapper {
+    width: 84%;
+    height: 92px;
+    transform: translateX(-19px) skewX(var(--skew-angle));
+    transition:
+      height var(--transition-close) 0.06s,
+      width var(--transition-close) 0.06s,
+      transform var(--transition-close) 0.06s;
+  }
+
+  & .previewImage {
+    transition: transform var(--transition-close) 0.06s;
+  }
+
+  & .details {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition:
+      opacity 0.22s ease,
+      transform 0.28s ease;
+  }
+}
