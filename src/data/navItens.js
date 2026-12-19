@@ -28,7 +28,8 @@ export const itensNav = [
     subItem: {
       id: "curriculo",
       texto: "Currículo",
-      rota: "/curriculo",
+      rota: "https://drive.google.com/file/d/10lLaWF3P428EwK0M-wDZviP0DWFzfXjy/view?usp=sharing",
+      external: true,
     },
   },
   {

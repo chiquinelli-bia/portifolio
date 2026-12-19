@@ -20,7 +20,9 @@ const NavigationList = ({
         const hashDaRota = item.rota.split("#")[1];
         const isActive = activeSection === hashDaRota;
         const isSubActive =
-          item.subItem && location.pathname.startsWith(item.subItem.rota);
+          item.subItem &&
+          !item.subItem.external &&
+          location.pathname.startsWith(item.subItem.rota);
         const isOpen = openSubmenu === item.id || isActive;
 
         return (
@@ -49,19 +51,31 @@ const NavigationList = ({
                 </button>
               )}
             </div>
+
             {item.subItem && (
               <ul
                 id={`submenu-${item.subItem.id}`}
                 className={`${styles.subList} ${isOpen ? styles.open : ""}`}
               >
                 <li className={styles.subItem}>
-                  <HashLink
-                    to={item.subItem.rota}
-                    className={`${styles.menuLink} ${isSubActive ? styles.subActive : ""}`}
-                    smooth={item.subItem.rota.startsWith("/#")}
-                  >
-                    {item.subItem.texto}
-                  </HashLink>
+                  {item.subItem.external ? (
+                    <a
+                      href={item.subItem.rota}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.menuLink}
+                    >
+                      {item.subItem.texto}
+                    </a>
+                  ) : (
+                    <HashLink
+                      to={item.subItem.rota}
+                      className={`${styles.menuLink} ${isSubActive ? styles.subActive : ""}`}
+                      smooth={item.subItem.rota.startsWith("/#")}
+                    >
+                      {item.subItem.texto}
+                    </HashLink>
+                  )}
                 </li>
               </ul>
             )}
