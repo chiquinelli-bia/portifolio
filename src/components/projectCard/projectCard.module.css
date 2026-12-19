@@ -222,13 +222,9 @@
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    transition: opacity var(--transition-close) 0.08s;
 
     & svg {
-      & svg {
-        color: var(--color-brand-yellow-400);
-        transition: color var(--transition-close) 0.08s;
-      }
+      color: var(--color-brand-yellow-400);
     }
   }
 
