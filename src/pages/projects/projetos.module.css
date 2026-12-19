@@ -1,0 +1,19 @@
+.container {
+  padding-left: 26rem;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background: var(--color-brand-yellow-200);
+}
+.wrapperProjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 34rem);
+  justify-content: space-evenly;
+  gap: 2rem;
+}
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+/* diminuir os cards em medias queries */
