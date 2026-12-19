@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { SearchOrnament } from "./searchOrnament";
 import styles from "./search.module.css";
 import { VscSearchSparkle } from "react-icons/vsc";
@@ -8,7 +8,10 @@ export function Search({
   onChange,
   placeholder = "Explore meus projetos...",
   label = "Buscar projetos no portfólio",
+  id,
 }) {
+  const generatedId = useId();
+  const inputId = id ?? generatedId;
   const inputRef = useRef(null);
   const [isKeyboardFocus, setIsKeyboardFocus] = useState(false);
   const pointerDownRef = useRef(false);
@@ -20,7 +23,6 @@ export function Search({
   const handleClear = () => {
     onChange?.("");
     inputRef.current?.focus();
-    setIsKeyboardFocus(isKeyboardFocus);
   };
 
   return (
@@ -32,7 +34,6 @@ export function Search({
         setIsKeyboardFocus(false);
       }}
       onFocus={() => {
-        // Só ativa o estilo de teclado se o foco NÃO veio de um clique/toque
         if (!pointerDownRef.current) {
           setIsKeyboardFocus(true);
         }
@@ -42,7 +43,7 @@ export function Search({
         setIsKeyboardFocus(false);
       }}
     >
-      <label htmlFor="project-search-input" className={styles.srOnly}>
+      <label htmlFor={inputId} className="srOnly">
         {label}
       </label>
 
@@ -51,7 +52,6 @@ export function Search({
           type="button"
           onClick={() => inputRef.current?.focus()}
           className={styles.searchBadge}
-          aria-label="Focar no campo de busca"
         >
           <VscSearchSparkle aria-hidden="true" />
         </button>
@@ -62,7 +62,7 @@ export function Search({
       <div className={styles.inputContainer}>
         <input
           ref={inputRef}
-          id="project-search-input"
+          id={inputId}
           type="search"
           value={value}
           onChange={handleInputChange}
@@ -83,7 +83,6 @@ export function Search({
         )}
       </div>
 
-      {/* Linha Ornamentada Invertida  */}
       <SearchOrnament inverted />
     </div>
   );
