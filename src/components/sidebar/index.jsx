@@ -51,7 +51,7 @@ export const Menu = () => {
           className={
             ["contato"].includes(temaAtual?.theme) ? "primary" : "secondary"
           }
-          path="#contato"
+          path="/#contato"
         >
           Fale Comigo
         </ButtonLink>
