@@ -14,7 +14,7 @@ export const ButtonLink = ({
     if (onClick) onClick(e);
 
     if (isHashLink) {
-      const [targetPage, hash] = path.split("#");
+      const [hash] = path.split("#");
 
       const isHomePage = location.pathname === "/" || location.pathname === "";
 
