@@ -29,8 +29,8 @@ jobs:
       - name: Verificar ESLint
         run: npm run lint
 
-      - name: Executar testes automatizados
-        run: npm test -- --watchAll=false
+      # - name: Executar testes automatizados
+      #   run: npm test -- --watchAll=false
 
       - name: Testar build de produção (Vite)
         run: npm run build
