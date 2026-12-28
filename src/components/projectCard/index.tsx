@@ -6,16 +6,20 @@ import { Tag } from "../tag";
 import { PiInfo } from "react-icons/pi";
 import { Button } from "../button";
 import { IProject } from "../../domain/entities/IProject";
-
 interface ProjectCardProps {
   project: IProject;
+  activeTags?: string[];
+  onTagClick?: (tag: string) => void;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  activeTags = [],
+  onTagClick,
+}: ProjectCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const contentId = useId();
   const subtitleId = useId();
-
   const toggleOpen = () => setIsOpen((prev) => !prev);
 
   const { title, subtitle, description, tags, media, links, completed } =
@@ -111,7 +115,13 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <ul className={styles.tags}>
                 {tags.map((tag) => (
                   <li key={tag}>
-                    <Tag variant="secondary">{tag}</Tag>
+                    <Tag
+                      variant="secondary"
+                      isActive={activeTags.includes(tag)}
+                      onClick={() => onTagClick?.(tag)}
+                    >
+                      {tag}
+                    </Tag>
                   </li>
                 ))}
               </ul>
