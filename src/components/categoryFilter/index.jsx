@@ -27,7 +27,7 @@ export function CategoryFilter({
       <div className={styles.pillsList}>
         <Tag
           variant="pill"
-          aria-pressed={isAllSelected}
+          isActive={isAllSelected}
           onClick={isAllSelected ? undefined : onClearCategories}
         >
           {allLabel}
@@ -40,7 +40,7 @@ export function CategoryFilter({
             <Tag
               key={category}
               variant="pill"
-              aria-pressed={isSelected}
+              isActive={isSelected}
               onClick={() => onToggleCategory?.(category)}
             >
               {category}
