@@ -10,7 +10,7 @@ import { Button } from "@/components/button";
 export const Projects = () => {
   const { projects, loading, error, refetch } = useProjects();
   const [search, setSearch] = useState("");
-  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedTags, setSelectedTags] = useState([]);
 
   const trimmedSearch = search.trim();
   const searchInputId = useId();
@@ -30,12 +30,12 @@ export const Projects = () => {
         project.tags.some((tag) => tag.toLowerCase().includes(term));
 
       const matchesTags =
-        selectedCategories.length === 0 ||
-        selectedCategories.every((tag) => project.tags.includes(tag));
+        selectedTags.length === 0 ||
+        selectedTags.some((tag) => project.tags.includes(tag));
 
       return matchesSearch && matchesTags;
     });
-  }, [projects, selectedCategories, trimmedSearch]);
+  }, [projects, selectedTags, trimmedSearch]);
 
   const { personalProjects, caseStudies } = useMemo(
     () => ({
@@ -47,21 +47,21 @@ export const Projects = () => {
     [filteredProjects],
   );
 
-  const handleToggleCategory = (category) => {
-    setSelectedCategories((prevSelected) =>
-      prevSelected.includes(category)
-        ? prevSelected.filter((item) => item !== category)
-        : [...prevSelected, category],
+  const handleToggleTag = (tag) => {
+    setSelectedTags((prevSelected) =>
+      prevSelected.includes(tag)
+        ? prevSelected.filter((item) => item !== tag)
+        : [...prevSelected, tag],
     );
   };
 
-  const handleClearCategories = () => {
-    setSelectedCategories([]);
+  const handleClearTags = () => {
+    setSelectedTags([]);
   };
 
   const handleClearAllFilters = () => {
     setSearch("");
-    setSelectedCategories([]);
+    setSelectedTags([]);
   };
 
   const visibleCount = personalProjects.length + caseStudies.length;
@@ -78,9 +78,9 @@ export const Projects = () => {
       <Search id={searchInputId} value={search} onChange={setSearch} />
       <CategoryFilter
         categories={availableCategories}
-        selectedCategories={selectedCategories}
-        onToggleCategory={handleToggleCategory}
-        onClearCategories={handleClearCategories}
+        selectedCategories={selectedTags}
+        onToggleCategory={handleToggleTag}
+        onClearCategories={handleClearTags}
       />
 
       <output htmlFor={searchInputId} className="srOnly">
@@ -107,7 +107,12 @@ export const Projects = () => {
                 <SectionHeader title="Projetos Pessoais." variant="lg" />
                 <div className={styles.wrapperProjects}>
                   {personalProjects.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      activeTags={selectedTags}
+                      onTagClick={handleToggleTag}
+                    />
                   ))}
                 </div>
               </>
@@ -118,7 +123,12 @@ export const Projects = () => {
                 <SectionHeader title="Casos de Estudos." variant="lg" />
                 <div className={styles.wrapperProjects}>
                   {caseStudies.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      activeTags={selectedTags}
+                      onTagClick={handleToggleTag}
+                    />
                   ))}
                 </div>
               </>
