@@ -34,6 +34,16 @@ export class FirestoreProjectRepository implements IProjectRepository {
     return querySnapshot.docs.map((docSnap) => {
       const data = docSnap.data();
 
+      const normalizedTags = Array.isArray(data.tags)
+        ? [
+            ...new Set(
+              data.tags
+                .filter((tag): tag is string => typeof tag === "string")
+                .map((tag) => tag.trim())
+                .filter(Boolean),
+            ),
+          ]
+        : [];
       return {
         id: docSnap.id ?? "",
         title: data.title?.trim() || "Projeto sem título.",
@@ -42,7 +52,7 @@ export class FirestoreProjectRepository implements IProjectRepository {
         category: this.parseCategory(data.category),
         completed: Boolean(data.completed),
         order: Number(data.order ?? 0),
-        tags: Array.isArray(data.tags) ? data.tags : [],
+        tags: normalizedTags,
         media: {
           coverUrl:
             data.media?.coverUrl?.trim() ||
